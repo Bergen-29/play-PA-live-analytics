@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Play PA Live | Tour Scoreboard</title><style>
+:root{--ink:#101810;--paper:#fafbf5;--lime:#b4ee91;--mint:#e2f3d8;--line:#c1cbbb;--muted:#576450}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 'Aptos',Arial,sans-serif}main,nav{max-width:1260px;margin:auto;padding:0 clamp(16px,4vw,58px)}header{background:var(--ink);color:var(--lime)}nav,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav{min-height:66px}header strong{font:900 22px 'Arial Narrow',Arial,sans-serif;letter-spacing:-1px}.mark{display:inline-flex;gap:3px;align-items:center;margin-right:10px;vertical-align:middle}.mark i{display:block;width:5px;background:var(--lime);height:20px}.mark i:nth-child(2){height:32px}.mark i:nth-child(3){height:26px}a{color:inherit}nav a{font-size:14px}h1,h2,h3{font-family:'Aptos Narrow','Arial Narrow',Arial,sans-serif;line-height:1;margin:0;letter-spacing:-.06em}h1{font-size:clamp(42px,6vw,78px);text-transform:uppercase}.title{padding:32px 0 22px}label,summary{font-weight:bold}select,button{font:inherit;font-weight:700;border:1px solid var(--ink);padding:10px;background:white;color:var(--ink);border-radius:3px}button{cursor:pointer}button:hover{filter:brightness(.94)}:focus-visible{outline:3px solid #bb5513;outline-offset:3px}.ledger{display:grid;grid-template-columns:repeat(3,1fr);background:var(--ink);color:var(--lime);border:1px solid var(--ink)}.metric{padding:14px clamp(10px,2vw,24px);border-right:1px solid #58624e}.metric small,.cap,.eyebrow,th{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.metric b{display:block;font:700 clamp(18px,3vw,34px) 'Courier New',monospace}.board{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);border-top:0}.panel{padding:20px 16px 16px;min-width:0;border-right:1px solid var(--line)}.panel:last-child{border:0}.panel.active{background:var(--mint);box-shadow:inset 0 5px var(--ink)}.num{font:900 36px/1 'Arial Narrow',Arial;color:#4c7044}.cap{color:var(--muted)}h2{font-size:clamp(22px,2.7vw,37px);text-transform:uppercase;margin:15px 0 6px}p{margin:5px 0 12px}.sub{color:var(--muted);font-size:15px}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px 2px;border-bottom:1px solid var(--line)}th{font-size:11px}th:first-child,td:first-child{text-align:left}td{font-family:'Courier New',monospace}.scroll{max-height:165px;overflow:auto}.action{margin:22px 0 14px;padding:20px;background:white;border:1px solid var(--ink);border-left:6px solid #478346}h3{font-size:26px;margin-bottom:8px}.action button{background:var(--ink);color:white;padding:12px 20px}.action button.green{background:var(--lime);color:var(--ink)}.controls{display:flex;gap:8px;flex-wrap:wrap}.status{font-variant-numeric:tabular-nums;margin:0;color:var(--muted)}details{padding:12px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer}details p{max-width:78ch;margin-top:10px}footer{margin:18px 0;color:var(--muted);font-size:14px}@media(max-width:720px){.board{grid-template-columns:1fr}.panel,.panel:last-child{border:0;border-bottom:1px solid var(--line);padding:12px}.num{font-size:25px}h2{margin:5px 0}.panel.pending .scroll{display:none}.metric{padding:9px 5px}.metric small{font-size:10px}.title{padding:20px 0 14px}nav{min-height:54px}.action{position:sticky;bottom:0;box-shadow:0 -3px 12px #0001;padding:12px}.action h3{font-size:22px}.action .row{gap:8px}}
+
+.dice-tray{display:flex;justify-content:center;align-items:center;gap:clamp(10px,1.4vw,22px);min-height:103px;margin:10px 0 14px;background:#101a15;border-radius:5px;color:white}
+.die-slot{display:grid;justify-items:center;gap:11px;padding-top:8px}.die-label{font-size:12px;line-height:1;color:#dae4da}.scene{width:48px;height:48px;perspective:260px}.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-14deg) rotateY(-17deg)}.face{position:absolute;inset:0;display:grid;place-items:center;border-radius:7px;border:1px solid #758074;background:#f6f8f1;color:#142419;font:bold 13px/1 Arial,sans-serif;backface-visibility:hidden;box-shadow:inset 0 0 0 2px #0000000b}.face:nth-child(1){transform:translateZ(24px)}.face:nth-child(2){transform:rotateY(90deg) translateZ(24px)}.face:nth-child(3){transform:rotateY(180deg) translateZ(24px)}.face:nth-child(4){transform:rotateY(-90deg) translateZ(24px)}.face:nth-child(5){transform:rotateX(90deg) translateZ(24px)}.face:nth-child(6){transform:rotateX(-90deg) translateZ(24px)}.red-die .face{background:#b33836;color:white;border-color:#802620}.rolling .cube{animation:tumble .79s cubic-bezier(.28,.04,.25,1) both}.rolling .die-slot:nth-child(2) .cube{animation-delay:.045s;animation-direction:reverse}.rolling .die-slot:nth-child(3) .cube{animation-delay:.08s}@keyframes tumble{0%{transform:translateY(0) rotateX(-14deg) rotateY(-17deg)}30%{transform:translateY(-9px) rotateX(145deg) rotateY(136deg)}75%{transform:translateY(-2px) rotateX(301deg) rotateY(281deg)}100%{transform:translateY(0) rotateX(346deg) rotateY(343deg)}}button:disabled{opacity:.65;cursor:wait}@media(prefers-reduced-motion:reduce){.rolling .cube{animation:none}}
+</style></head><body><header><nav><strong><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>PLAY PA LIVE</strong><a id="download" download="play-pa-live.html" href="index.html">Download game</a></nav></header><main><div class="row title"><h1>Tour scoreboard</h1><label>Scorecard <select id="player" aria-label="Select player"></select></label></div><section class="ledger"><div class="metric"><small>Total PA spend</small><b id="spend"></b></div><div class="metric"><small>Your tier</small><b id="tier"></b></div><div class="metric"><small>Credit cap</small><b id="cap"></b></div></section><div class="board" id="board"></div><section class="action"><div class="row"><div aria-live="polite"><h3 id="heading"></h3><p class="status" id="status"></p></div><div class="controls" id="controls"></div></div></section><details><summary>How to play</summary><p>Take the role of a tour manager. Roll the two equipment dice together three times to establish your tier. At Rock Lititz, roll two white rehearsal dice and one red out-of-state die until Pennsylvania accounts for at least 60% of that attempt. Only the successful white total enters your spending. Roll two tour dice three times to finish.</p><p>After Phase 3, choose whether to contribute to PlayPALive. Choose Yes for a credit of 45% of your total PA spending or No for 35%. Your equipment tier sets the maximum credit.</p></details><details><summary>Equipment tiers and credit limits</summary><div id="limits"></div></details><footer>20 player scorecards · Each browser keeps its own scores.</footer></main><script>
+const $=id=>document.getElementById(id);
+const dollars=n=>'$'+n.toLocaleString('en-US');
+const dice=[
+  [400000,400000,450000,500000,1250000,3750000],
+  [450000,450000,450000,500000,1750000,2250000],
+  [50000,50000,100000,100000,150000,150000],
+  [100000,100000,150000,150000,200000,200000],
+  [50000,50000,50000,50000,100000,150000],
+  [50000,50000,50000,100000,100000,200000]
+];
+const floor=[2500000,3500000,5500000,7500000,10000000,12000000],caps=[1500000,2250000,3000000,3500000,4250000,5000000];
+const fresh=()=>({equipment:[],rehearsal:[],tour:[],choice:null});
+let players=Array.from({length:20},fresh),index=0;
+try{const saved=JSON.parse(localStorage.getItem('play-pa-live-v1'));if(saved&&saved.players.length===20){players=saved.players;index=saved.index}}catch{}
+function save(){try{localStorage.setItem('play-pa-live-v1',JSON.stringify({players,index}))}catch{}}
+const sum=a=>a.reduce((x,y)=>x+y,0),passed=r=>2*(r[0]+r[1])>=3*r[2];
+function score(p){const equipment=sum(p.equipment.flat()),accepted=p.rehearsal.find(passed),total=equipment+(accepted?accepted[0]+accepted[1]:0)+sum(p.tour.flat()),tier=p.equipment.length===3?floor.filter(x=>equipment>=x).length:0,cap=caps[tier-1]||0;
+return {tier,cap,total,ordinary:Math.min(total*35/100,cap),giving:Math.min(total*45/100,cap),phase:p.equipment.length<3?0:!accepted?1:p.tour.length<3?2:p.choice===null?3:4}}
+function roll(i){return dice[i][Math.floor(Math.random()*6)]}
+const phaseDice=[[0,1],[2,2,3],[4,5]];
+const dieLabels=[['Equipment A','Equipment B'],['In PA A','In PA B','Out of state'],['Tour A','Tour B']];
+let rolling=false;
+function compactMoney(n){
+  return n>=1000000?'$'+(n/1000000)+'M':'$'+(n/1000)+'K';
+}
+function diceTray(phase,last){
+  const cubes=phaseDice[phase].map((die,j)=>{
+    const faces=dice[die],label=dieLabels[phase][j];
+    const front=last?faces.indexOf(last[j]):0;
+    const sides=faces.map((unused,k)=>'<span class="face">'+compactMoney(faces[(front+k)%6])+'</span>').join('');
+    const description=last?label+' rolled '+dollars(last[j]):label+' die, ready to roll';
+    return '<div class="die-slot '+(die===3?'red-die':'')+'"><div class="scene" role="img" aria-label="'+description+'"><div class="cube" aria-hidden="true">'+sides+'</div></div><span class="die-label">'+label+'</span></div>';
+  });
+  return '<div class="dice-tray" id="tray-'+phase+'">'+cubes.join('')+'</div>';
+}
+function advance(choice){
+  if(rolling)return;
+  const p=players[index],phase=score(p).phase;
+  if(phase===3){p.choice=choice;save();render();return}
+  if(phase>2)return;
+  const values=phaseDice[phase].map(roll);
+  [p.equipment,p.rehearsal,p.tour][phase].push(values);
+  save();
+  rolling=true;
+  const tray=$('tray-'+phase);
+  $('player').disabled=true;
+  const trigger=$('controls').querySelector('button');
+  trigger.disabled=true;
+  trigger.textContent='Rolling…';
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduced)tray.classList.add('rolling');
+  window.setTimeout(()=>{
+    rolling=false;
+    $('player').disabled=false;
+    render();
+  },reduced?0:900);
+}
+function table(headers,rows){return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const titles=['Touring equipment','Rock your rehearsal','PA tour spend'],subs=['Establish your tier','Qualify your tour','Determine your credit'];
+function render(){const p=players[index],s=score(p);$('player').value=index;$('spend').textContent=dollars(s.total);$('tier').textContent=s.tier||'Pending';$('cap').textContent=s.tier?dollars(s.cap):'—';
+$('board').innerHTML=[p.equipment,p.rehearsal,p.tour].map((rolls,i)=>{const rows=rolls.map((r,j)=>i===1?[j+1,dollars(r[0]+r[1]),dollars(r[2]),passed(r)?'Pass':'Retry']:[j+1,dollars(r[0]),dollars(r[1]),dollars(sum(r))]);while(rows.length<3)rows.push([rows.length+1,'—','—','—']);return '<section class="panel '+(s.phase===i?'active':s.phase<i?'pending':'')+'"><div class="row"><span class="num">0'+(i+1)+'</span><span class="cap">'+(s.phase===i?'In play':s.phase<i?'Upcoming':'Complete')+'</span></div><h2>'+titles[i]+'</h2><p class="sub">'+subs[i]+'</p>'+diceTray(i,rolls.at(-1))+'<div class="scroll">'+table(i===1?['Try','In PA','Out of PA','60%?']:['Roll','Die A','Die B','Total'],rows)+'</div></section>'}).join('');
+const phase=s.phase,last=p.rehearsal.at(-1),credit=p.choice==='give'?s.giving:s.ordinary;
+$('heading').textContent=['Roll your equipment dice','Book your rehearsal','Roll your tour expenses','Would you like to contribute to PlayPALive?','Tour complete'][phase];
+$('status').textContent=phase===0?'Roll '+(p.equipment.length+1)+' of 3. Your equipment total sets your tier.':phase===1?(last?'Last budget: '+dollars(last[0]+last[1])+' in PA, '+dollars(last[2])+' out of state. Roll again.':'At least 60% of this budget must be spent in PA.'):phase===2?'Rehearsal qualified. Tour roll '+(p.tour.length+1)+' of 3.':phase===3?'Yes earns 45% of total PA spending. No earns 35%. Your tier cap applies.':(p.choice==='give'?'You contributed. Rate: 45%. ':'You declined. Rate: 35%. ')+'Your tax credit: '+dollars(credit)+(credit===s.cap?' (tier maximum).':'.');
+if(phase===4 && p.choice==='give'){
+  $('heading').textContent='Your tax savings';
+  $('status').textContent='Before contributing (35%): '+dollars(s.ordinary)+
+    ' · After contributing (45%): '+dollars(s.giving)+
+    ' · Additional savings: '+dollars(s.giving-s.ordinary)+'.';
+}
+const controls=$('controls');controls.replaceChildren();function button(label,fn,green){let b=document.createElement('button');b.textContent=label;if(green)b.className='green';b.onclick=fn;controls.appendChild(b)}
+if(phase<3)button(['Roll equipment','Roll rehearsal','Roll tour dice'][phase],()=>advance(),true);
+if(phase===3){
+  const extra = document.createElement('strong');
+  extra.style.display = 'block';
+  extra.textContent = 'Extra savings if you contribute: '+dollars(s.giving-s.ordinary);
+  $('status').appendChild(extra);
+  button('Yes · Save '+dollars(s.giving),()=>advance('give'),true);
+  button('No · Save '+dollars(s.ordinary),()=>advance('keep'));
+}
+if(phase===4)button('Play again',()=>{if(confirm('Start a new tour on this player’s scorecard?')){players[index]=fresh();save();render()}});
+document.querySelectorAll('.scroll').forEach(el=>el.scrollTop=el.scrollHeight)}
+for(let i=0;i<20;i++)$('player').add(new Option('Player '+(i+1),i));$('player').onchange=e=>{index=Number(e.target.value);save();render()};
+$('limits').innerHTML=table(['Tier','Equipment minimum','Maximum credit'],floor.map((v,i)=>[i+1,dollars(v),dollars(caps[i])]));
+$('download').href=location.href.split('#')[0];render();
+</script></body></html>
